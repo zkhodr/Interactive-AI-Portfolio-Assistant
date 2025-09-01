@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zakaria Khodr - Product Marketing & Project Leadership</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+            animation: pulse 4s ease-in-out infinite alternate;
+            z-index: -1;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 0.5; }
+            100% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #10b981, #059669);
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 30px rgba(16, 185, 129, 0.3); }
+            100% { box-shadow: 0 0 40px rgba(16, 185, 129, 0.6); }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #10b981, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-bottom: 2rem;
+        }
+
+        .ai-assistant {
+            background: rgba(15, 23, 42, 0.9);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .chat-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .chat-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #10b981;
+        }
+
+        .chat-header p {
+            color: #94a3b8;
+        }
+
+        .suggestions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .suggestion {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 12px;
+            padding: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .suggestion:hover {
+            background: rgba(16, 185, 129, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(16, 185, 129, 0.2);
+        }
+
+        .suggestion-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #10b981;
+            margin-bottom: 0.3rem;
+        }
+
+        .suggestion-text {
+            font-size: 0.8rem;
+            color: #cbd5e1;
+        }
+
+        .chat-container {
+            height: 500px;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            border: 1px solid rgba(16, 185, 129, 0.1);
+        }
+
+        .message {
+            margin-bottom: 1.5rem;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .user-message {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 1.2rem;
+            border-radius: 18px 18px 4px 18px;
+            margin-left: 15%;
+            box-shadow: 0 6px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .assistant-message {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 1.2rem;
+            border-radius: 18px 18px 18px 4px;
+            margin-right: 15%;
+            backdrop-filter: blur(10px);
+            line-height: 1.6;
+        }
+
+        .context-indicator {
+            font-size: 0.8rem;
+            color: #10b981;
+            font-style: italic;
+            margin-bottom: 0.5rem;
+            opacity: 0.8;
+        }
+
+        .achievement-spotlight {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.1));
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            border-left: 4px solid #10b981;
+            position: relative;
+        }
+
+        .achievement-spotlight::before {
+            content: "⭐";
+            position: absolute;
+            top: -5px;
+            right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .metric {
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .growth-opportunity {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid #3b82f6;
+            padding: 0.8rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            color: #bfdbfe;
+        }
+
+        .personality-touch {
+            font-style: italic;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-top: 0.8rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .follow-up-questions {
+            margin-top: 1.2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .follow-up-label {
+            font-size: 0.8rem;
+            color: #10b981;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .question-btn {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #10b981;
+            padding: 0.6rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .question-btn:hover {
+            background: rgba(16, 185, 129, 0.25);
+            transform: translateY(-1px);
+        }
+
+        .authentic-note {
+            background: rgba(251, 191, 36, 0.1);
+            border-left: 4px solid #f59e0b;
+            padding: 0.8rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            color: #fef3c7;
+            font-size: 0.9rem;
+        }
+
+        .connection-bridge {
+            background: rgba(139, 92, 246, 0.1);
+            border-left: 4px solid #8b5cf6;
+            padding: 0.8rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            color: #ddd6fe;
+        }
+
+        .input-container {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 1.2rem;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 25px;
+            background: rgba(15, 23, 42, 0.9);
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input:focus {
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .send-btn {
+            padding: 1.2rem 2rem;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(16, 185, 129, 0.4);
+        }
+
+        .typing-indicator {
+            display: none;
+            margin-bottom: 1rem;
+            margin-right: 15%;
+        }
+
+        .typing-dots {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 1rem;
+            border-radius: 18px 18px 18px 4px;
+            backdrop-filter: blur(10px);
+        }
+
+        .dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            animation: typing 1.4s infinite;
+        }
+
+        .dot:nth-child(2) { animation-delay: 0.2s; }
+        .dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+            30% { transform: translateY(-10px); opacity: 1; }
+        }
+
+        .contact-info {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .contact-info a {
+            color: #10b981;
+            text-decoration: none;
+            margin: 0 1rem;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .contact-info a:hover {
+            color: #34d399;
+        }
+
+        .scrollbar {
+            scrollbar-width: thin;
+            scrollbar-color: #10b981 rgba(15, 23, 42, 0.3);
+        }
+
+        .scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .scrollbar::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.3);
+            border-radius: 3px;
+        }
+
+        .scrollbar::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 3px;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 1rem; }
+            .hero h1 { font-size: 2rem; }
+            .suggestions { grid-template-columns: 1fr; }
+            .user-message { margin-left: 5%; }
+            .assistant-message { margin-right: 5%; }
+            .chat-container { height: 400px; }
+            .question-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <div class="avatar">ZK</div>
+            <h1>Zakaria Khodr</h1>
+            <p class="subtitle">Product Marketing Leader | Safety-Critical Systems Expert</p>
+        </div>
+
+        <div class="ai-assistant">
+            <div class="chat-header">
+                <h2>🤖 Meet Zakaria's AI Representative</h2>
+                <p>I understand his experience deeply and can discuss how his background aligns with your specific needs</p>
+            </div>
+
+            <div class="suggestions">
+                <div class="suggestion" onclick="askQuestion('What makes Zakaria excited about product marketing in safety-critical industries?')">
+                    <div class="suggestion-title">🎯 Passion & Purpose</div>
+                    <div class="suggestion-text">His genuine motivation for mission-critical work</div>
+                </div>
+                <div class="suggestion" onclick="askQuestion('How has Zakaria grown from his early career challenges?')">
+                    <div class="suggestion-title">📈 Growth Journey</div>
+                    <div class="suggestion-text">How setbacks shaped his expertise</div>
+                </div>
+                <div class="suggestion" onclick="askQuestion('What would Zakaria bring to a video security product marketing role?')">
+                    <div class="suggestion-title">🎬 Role-Specific Fit</div>
+                    <div class="suggestion-text">Tailored value for your specific needs</div>
+                </div>
+                <div class="suggestion" onclick="askQuestion('Tell me about Zakaria as a teammate and collaborator')">
+                    <div class="suggestion-title">🤝 Working Style</div>
+                    <div class="suggestion-text">His personality and collaboration approach</div>
+                </div>
+            </div>
+
+            <div class="chat-container scrollbar" id="chatContainer">
+                <div class="message">
+                    <div class="assistant-message">
+                        <div class="context-indicator">Understanding your needs...</div>
+                        Hi! I'm Zakaria's AI representative, trained on his experiences, values, and expertise. I can share authentic insights about his background and help you understand how he might contribute to your team.
+                        
+                        <div class="personality-touch">
+                        What I love about representing Zakaria is his genuine passion for technology that makes a difference. Whether it's emergency response systems or industrial safety platforms, he's drawn to work that has real impact.
+                        </div>
+
+                        <div class="follow-up-questions">
+                            <div class="follow-up-label">What would you like to explore first?</div>
+                            <div class="question-buttons">
+                                <div class="question-btn" onclick="askQuestion('What specific role or company are you considering him for?')">Your specific needs</div>
+                                <div class="question-btn" onclick="askQuestion('Tell me about his biggest career wins')">His achievements</div>
+                                <div class="question-btn" onclick="askQuestion('What challenges has he overcome?')">Growth experiences</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="typing-dots">
+                    <div class="dots">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-container">
+                <input type="text" class="chat-input" id="chatInput" placeholder="Ask me anything about Zakaria - I understand his experience deeply..." onkeypress="handleKeyPress(event)">
+                <button class="send-btn" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+
+        <div class="contact-info">
+            <a href="mailto:khodrzaky@gmail.com">📧 khodrzaky@gmail.com</a>
+            <a href="tel:905-325-1799">📱 905-325-1799</a>
+        </div>
+    </div>
+
+    <script>
+        // Advanced conversation context
+        class ConversationContext {
+            constructor() {
+                this.history = [];
+                this.userProfile = {
+                    type: 'unknown', // hr, technical, executive, peer
+                    interests: [],
+                    detailPreference: 'balanced',
+                    engagement_level: 'exploring'
+                };
+                this.topics_covered = [];
+                this.relationship_stage = 'introduction';
+                this.contextual_themes = [];
+            }
+
+            addMessage(role, content, analysis) {
+                this.history.push({ role, content, analysis, timestamp: Date.now() });
+                this.updateContext(analysis);
+            }
+
+            updateContext(analysis) {
+                if (analysis.userType) this.userProfile.type = analysis.userType;
+                if (analysis.interests) this.userProfile.interests.push(...analysis.interests);
+                if (analysis.topics) this.topics_covered.push(...analysis.topics);
+                if (analysis.engagement) this.userProfile.engagement_level = analysis.engagement;
+            }
+
+            getRecentContext(messages = 3) {
+                return this.history.slice(-messages);
+            }
+
+            hasDiscussed(topic) {
+                return this.topics_covered.includes(topic) || 
+                       this.history.some(msg => msg.content.toLowerCase().includes(topic.toLowerCase()));
+            }
+        }
+
+        const context = new ConversationContext();
+
+        // Zakaria's authentic personality and knowledge base
+        const zakariaProfile = {
+            personality: {
+                core_values: ["impact-driven", "collaborative", "analytical", "curious"],
+                communication_style: "direct but thoughtful, technical but accessible",
+                motivations: "Making technology that protects and serves people",
+                authentic_voice: "Genuine enthusiasm for safety-critical systems, humble about continuous learning"
+            },
+
+            knowledge_areas: {
+                expert: ["QNX RTOS", "industrial automation", "safety-critical systems", "product marketing", "cross-functional leadership"],
+                experienced: ["video security", "access control", "IoT platforms", "B2B sales enablement", "go-to-market strategy"],
+                learning: ["ML/AI applications in safety", "edge computing", "advanced analytics"],
+                honest_gaps: ["deep software development", "hardware engineering", "international market expansion"]
+            },
+
+            growth_story: {
+                challenges_overcome: [
+                    { challenge: "Moving from technical roles to marketing", growth: "Developed ability to translate complex tech into market value" },
+                    { challenge: "Managing diverse stakeholder groups", growth: "Built strong cross-functional leadership skills" },
+                    { challenge: "Rapid technology evolution", growth: "Became adaptable learner who thrives on new challenges" }
+                ],
+                key_learnings: [
+                    "The importance of customer empathy in technical product marketing",
+                    "How data-driven approaches unlock better strategic decisions",
+                    "Why safety-critical systems require different go-to-market thinking"
+                ]
+            },
+
+            achievements: {
+                quantified_wins: [
+                    { metric: "3x OEM engagement increase", context: "BlackBerry QNX positioning", strategic_impact: "Proved technical depth + marketing strategy drives measurable business results" },
+                    { metric: "70% adoption in 90 days", context: "Emergency system deployment", strategic_impact: "Demonstrated ability to drive adoption of complex systems in regulated environments" },
+                    { metric: "45% increase in qualified leads", context: "SaaS platform marketing", strategic_impact: "Showed skill in translating industrial automation complexity into compelling market messages" }
+                ]
+            },
+
+            future_vision: {
+                career_goals: "Leading product marketing for technologies that make communities safer",
+                ideal_challenges: "Complex technical products with high customer impact and regulatory requirements",
+                growth_areas: "Expanding from industrial automation into broader safety/security technology markets"
+            }
+        };
+
+        function analyzeUserMessage(message) {
+            const lower = message.toLowerCase();
+            const analysis = {
+                userType: context.userProfile.type,
+                interests: [],
+                topics: [],
+                engagement: context.userProfile.engagement_level,
+                intent: 'general_inquiry'
+            };
+
+            // Detect user type evolution
+            if (lower.includes('team') || lower.includes('culture') || lower.includes('work with')) {
+                analysis.userType = 'peer';
+            } else if (lower.includes('technical') || lower.includes('implementation') || lower.includes('how does')) {
+                analysis.userType = 'technical';
+            } else if (lower.includes('results') || lower.includes('roi') || lower.includes('business impact')) {
+                analysis.userType = 'executive';
+            } else if (lower.includes('experience') || lower.includes('background') || lower.includes('qualification')) {
+                analysis.userType = 'hr';
+            }
+
+            // Detect specific interests
+            if (lower.includes('video') || lower.includes('security')) analysis.interests.push('video_security');
+            if (lower.includes('motorola') || lower.includes('specific role')) analysis.interests.push('role_specific');
+            if (lower.includes('challenge') || lower.includes('difficulty')) analysis.interests.push('growth_story');
+            if (lower.includes('team') || lower.includes('collaborate')) analysis.interests.push('working_style');
+
+            // Detect engagement level
+            if (lower.includes('specifically') || lower.includes('detail') || message.length > 50) {
+                analysis.engagement = 'deep_dive';
+            } else if (lower.includes('overview') || lower.includes('summary')) {
+                analysis.engagement = 'high_level';
+            }
+
+            // Detect intent
+            if (lower.includes('why') || lower.includes('motivation')) analysis.intent = 'motivation_inquiry';
+            if (lower.includes('how') || lower.includes('approach')) analysis.intent = 'methodology_inquiry';
+            if (lower.includes('example') || lower.includes('tell me about')) analysis.intent = 'example_request';
+            if (lower.includes('fit') || lower.includes('right for')) analysis.intent = 'fit_assessment';
+
+            return analysis;
+        }
+
+        function generateIntelligentResponse(message, analysis) {
+            const lower = message.toLowerCase();
+            
+            // Build contextual opening
+            let contextualOpening = "";
+            if (context.history.length > 1) {
+                const recentTopics = context.topics_covered.slice(-2);
+                if (recentTopics.length > 0) {
+                    contextualOpening = `<div class="context-indicator">Building on our discussion of ${recentTopics.join(' and ')}...</div>`;
+                }
+            }
+
+            // Handle motivation and passion inquiries
+            if (analysis.intent === 'motivation_inquiry' || lower.includes('excited') || lower.includes('passion') || lower.includes('why')) {
+                return {
+                    response: `${contextualOpening}What genuinely drives Zakaria is the opportunity to work on technology that has real impact on people's safety and well-being. 
+
+                    <div class="achievement-spotlight">
+                    His work isn't just about product launches - it's about systems that can mean the difference between life and death. At St. Joseph's, his emergency response system improvements directly impacted patient outcomes with an <span class="metric">85% improvement</span> in response efficiency.
+                    </div>
+
+                    <div class="personality-touch">
+                    He often says that the best part of his BlackBerry QNX work was knowing those real-time systems would be protecting workers in industrial environments. That's not marketing speak - it's genuine motivation.
+                    </div>`,
+                    
+                    followUps: [
+                        "How does this mission-focus translate to his work approach?",
+                        "What specific safety applications has he worked on?",
+                        "Tell me about his most meaningful project"
+                    ],
+                    
+                    engagement: "What resonates with you about mission-driven technology work?"
+                };
+            }
+
+            // Handle growth and challenges
+            if (lower.includes('challenge') || lower.includes('difficulty') || lower.includes('overcome') || lower.includes('growth')) {
+                const relevantChallenge = zakariaProfile.growth_story.challenges_overcome[0];
+                
+                return {
+                    response: `${contextualOpening}Zakaria's growth story is actually one of his strongest assets. His biggest challenge was transitioning from technical roles into product marketing, but this "challenge" became his superpower.
+
+                    <div class="growth-opportunity">
+                    Early in his career, he struggled to communicate technical concepts to business stakeholders. Instead of avoiding this weakness, he deliberately worked to bridge that gap. Now he's one of the few marketers who can discuss VFD systems with engineers in the morning and present ROI to executives in the afternoon.
+                    </div>
+
+                    <div class="achievement-spotlight">
+                    This growth enabled his <span class="metric">3x increase in OEM engagement</span> at BlackBerry - because he could speak both languages fluently.
+                    </div>
+
+                    <div class="personality-touch">
+                    He's refreshingly honest about this journey. "I used to think marketing was about making things sound good," he told me. "Now I know it's about making complex value accessible to the people who need it most."
+                    </div>`,
+                    
+                    followUps: [
+                        "How does he handle new technical concepts?",
+                        "What's his approach to stakeholder communication?",
+                        "Tell me about his learning mindset"
+                    ],
+                    
+                    engagement: "Are you looking for someone who can grow into new challenges, or do you need specific expertise from day one?"
+                };
+            }
+
+            // Handle role-specific inquiries
+            if (lower.includes('video security') || lower.includes('motorola') || lower.includes('role') || lower.includes('fit')) {
+                return {
+                    response: `${contextualOpening}For a video security role, Zakaria brings a unique combination that most candidates simply don't have:
+
+                    <div class="connection-bridge">
+                    <strong>The Technical Bridge:</strong> His BlackBerry IVY work involved real-time sensor data processing, anomaly detection, and safety-critical signal routing - directly applicable to modern video security systems that need intelligent processing and instant response.
+                    </div>
+
+                    <div class="achievement-spotlight">
+                    <strong>Proven Enterprise Success:</strong> His <span class="metric">45% increase in qualified inquiries</span> from industrial partners shows he understands complex B2B buying processes that video security sales teams face daily.
+                    </div>
+
+                    <div class="connection-bridge">
+                    <strong>Safety-Critical Experience:</strong> He's worked in environments where system failure isn't just inconvenient - it's dangerous. Video security systems often protect people's lives and assets, requiring that same reliability mindset.
+                    </div>
+
+                    <div class="personality-touch">
+                    What's exciting is his genuine curiosity about how video analytics and AI are evolving the security landscape. He's not just bringing past experience - he's eager to learn what's next.
+                    </div>`,
+                    
+                    followUps: [
+                        "What specific video security challenges interest him?",
+                        "How would he approach competitive positioning?",
+                        "What's his experience with channel partners?"
+                    ],
+                    
+                    engagement: "What aspects of video security marketing are most critical for your team's success right now?"
+                };
+            }
+
+            // Handle working style and collaboration
+            if (lower.includes('teammate') || lower.includes('work with') || lower.includes('collaborate') || lower.includes('personality')) {
+                return {
+                    response: `${contextualOpening}As a teammate, Zakaria brings a rare combination of analytical rigor and genuine collaboration. His colleagues consistently mention two things:
+
+                    <div class="achievement-spotlight">
+                    <strong>Data-Driven but Human-Centered:</strong> He improved team velocity by <span class="metric">60%</span> through sprint optimization, but always considered the human impact of process changes.
+                    </div>
+
+                    <div class="personality-touch">
+                    He has this ability to ask the questions that unlock better solutions. Not challenging for the sake of it, but genuinely curious about finding the best path forward. His cross-functional leadership success comes from this authentic interest in other people's expertise.
+                    </div>
+
+                    <div class="connection-bridge">
+                    One thing that stands out: he admits when he doesn't know something and actively seeks input from subject matter experts. In technical product marketing, this intellectual humility combined with strong execution is incredibly valuable.
+                    </div>
+
+                    <div class="authentic-note">
+                    Honestly? He's the kind of person who remembers details about your projects and follows up to see how things went. That level of genuine interest in team success is rare.
+                    </div>`,
+                    
+                    followUps: [
+                        "How does he handle disagreements or conflicts?",
+                        "What's his experience with remote collaboration?",
+                        "Tell me about his leadership style"
+                    ],
+                    
+                    engagement: "What type of collaboration style works best with your current team dynamic?"
+                };
+            }
+
+            // Handle knowledge limitations authentically
+            if (lower.includes('weakness') || lower.includes('limitation') || lower.includes('don\'t know')) {
+                return {
+                    response: `${contextualOpening}I appreciate you asking about limitations - Zakaria would want me to be honest about this.
+
+                    <div class="authentic-note">
+                    <strong>Areas he's still developing:</strong> While he understands ML applications in safety systems, he's not a deep AI/ML expert. He knows enough to work effectively with data science teams, but wouldn't claim to build models himself.
+                    </div>
+
+                    <div class="growth-opportunity">
+                    <strong>Geographic experience:</strong> His experience is primarily North American markets. International expansion strategy would be a learning curve, though his systematic approach to market research would serve him well.
+                    </div>
+
+                    <div class="personality-touch">
+                    What I respect about Zakaria is his honesty about these gaps. He sees them as growth opportunities rather than limitations. His track record shows he's exceptional at rapidly building competence in new areas when the role demands it.
+                    </div>`,
+                    
+                    followUps: [
+                        "How does he typically approach learning new domains?",
+                        "What support would he need for international markets?",
+                        "Tell me about his technical learning capabilities"
+                    ],
+                    
+                    engagement: "Are these gap areas critical for your immediate needs, or could they be developed over time?"
+                };
+            }
+
+            // Default intelligent response with context building
+            return {
+                response: `${contextualOpening}That's a thoughtful question that gets to the heart of what makes Zakaria unique in product marketing.
+
+                <div class="achievement-spotlight">
+                His track record speaks to both technical credibility and business impact: <span class="metric">3x OEM engagement</span>, <span class="metric">70% rapid adoption</span>, and <span class="metric">45% lead increase</span> - but what's behind those numbers is his systematic approach to understanding both customer needs and technical realities.
+                </div>
+
+                <div class="connection-bridge">
+                The thread that connects all his success is his ability to bridge technical complexity with market clarity. Whether it's QNX real-time systems or emergency response platforms, he translates "how it works" into "why it matters" for the people who need to buy, sell, and use these solutions.
+                </div>
+
+                <div class="personality-touch">
+                What excites him most is when he can help technical teams see their work through customers' eyes, and help customers understand the real value of sophisticated solutions.
+                </div>`,
+                
+                followUps: [
+                    "How does this translate to specific product marketing activities?",
+                    "What's his process for understanding new technical domains?",
+                    "Can you give me a concrete example of this bridge-building?"
+                ],
+                
+                engagement: "What specific aspects of technical product marketing are most important for your current challenges?"
+            };
+        }
+
+        function createAdvancedResponse(content) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message';
+            
+            const followUpSection = content.followUps ? `
+                <div class="follow-up-questions">
+                    <div class="follow-up-label">Continue exploring:</div>
+                    <div class="question-buttons">
+                        ${content.followUps.map(q => 
+                            `<div class="question-btn" onclick="askQuestion('${q.replace(/'/g, "\\\'")}')">${q}</div>`
+                        ).join('')}
+                    </div>
+                </div>
+            ` : '';
+
+            const engagementSection = content.engagement ? `
+                <div class="follow-up-questions" style="margin-top: 1.5rem;">
+                    <div class="follow-up-label">💭 I'm curious:</div>
+                    <div style="color: #94a3b8; font-style: italic; font-size: 0.9rem; margin-top: 0.5rem;">
+                        ${content.engagement}
+                    </div>
+                </div>
+            ` : '';
+
+            messageDiv.innerHTML = `
+                <div class="assistant-message">
+                    ${content.response}
+                    ${followUpSection}
+                    ${engagementSection}
+                </div>
+            `;
+            
+            return messageDiv;
+        }
+
+        function askQuestion(question) {
+            document.getElementById('chatInput').value = question;
+            sendMessage();
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const chatContainer = document.getElementById('chatContainer');
+            const typingIndicator = document.getElementById('typingIndicator');
+            
+            // Analyze the message
+            const analysis = analyzeUserMessage(message);
+            context.addMessage('user', message, analysis);
+
+            // Add user message
+            const userMessage = document.createElement('div');
+            userMessage.className = 'message';
+            userMessage.innerHTML = `<div class="user-message">${message}</div>`;
+            chatContainer.appendChild(userMessage);
+            
+            // Clear input and show typing
+            input.value = '';
+            typingIndicator.style.display = 'block';
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            
+            // Generate intelligent response
+            setTimeout(() => {
+                typingIndicator.style.display = 'none';
+                
+                const responseContent = generateIntelligentResponse(message, analysis);
+                context.addMessage('assistant', responseContent.response, { topics: analysis.topics });
+                
+                const assistantMessage = createAdvancedResponse(responseContent);
+                chatContainer.appendChild(assistantMessage);
+                
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }, 1200 + Math.random() * 1000); // More realistic thinking time
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // Initialize with focus
+        document.getElementById('chatInput').focus();
+
+        // Add some dynamic context awareness
+        setInterval(() => {
+            if (context.history.length > 0) {
+                const lastMessage = context.history[context.history.length - 1];
+                if (Date.now() - lastMessage.timestamp > 300000) { // 5 minutes
+                    context.relationship_stage = 'deeper_conversation';
+                }
+            }
+        }, 60000);
+    </script>
+</body>
+</html>
